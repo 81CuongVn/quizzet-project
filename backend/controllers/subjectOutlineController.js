@@ -52,11 +52,38 @@ const addSubOutline = async (req, res) => {
 
 const getSubOutline = async (req, res) => {
     try {
-        const findText = await SOModel.find({ type: "txt" }).populate("quest", "data_so").populate("user_id", "_id displayName profilePicture").sort({ date: -1 });
-        const findFile = await SOModel.find({ type: { $ne: "txt" } })
-            .populate("user_id", "_id displayName profilePicture")
-            .sort({ date: -1 });
-        res.status(200).json({ findText, findFile });
+        const { page = 1, limit = 8 } = req.query;
+        const skip = (page - 1) * limit;
+        const query = {};
+
+        query.type = "txt";
+
+        const [SO, total] = await Promise.all([
+            SOModel.find(query).populate("quest", "data_so").populate("user_id", "_id displayName profilePicture").skip(skip).limit(limit).sort({ date: -1 }).lean(),
+            SOModel.countDocuments(query),
+        ]);
+
+        const totalPages = Math.ceil(total / limit);
+        const hasNextPage = page < totalPages;
+        const hasPrevPage = page > 1;
+
+        return res.status(200).json({
+            ok: true,
+            publicSO: SO,
+            pagination: {
+                currentPage: parseInt(page),
+                totalPages,
+                totalItems: total,
+                itemsPerPage: parseInt(limit),
+                hasNextPage,
+                hasPrevPage,
+            },
+        });
+        // const findText = await SOModel.find({ type: "txt" }).populate("quest", "data_so").populate("user_id", "_id displayName profilePicture").sort({ date: -1 });
+        // const findFile = await SOModel.find({ type: { $ne: "txt" } })
+        //     .populate("user_id", "_id displayName profilePicture")
+        //     .sort({ date: -1 });
+        // res.status(200).json({ findText, findFile });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: "Server gặp lỗi, vui lòng thử lại sau ít phút" });

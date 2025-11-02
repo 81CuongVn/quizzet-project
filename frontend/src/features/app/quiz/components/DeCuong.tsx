@@ -3,36 +3,73 @@ import { Plus, Search, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import Cookies from 'js-cookie'
 
 import { Link, useNavigate } from 'react-router-dom'
 import type { ISO } from '@/types/so'
 import soService from '@/services/soService'
 import DeCuongItem from './DeCuongItem'
 import Loading from '@/components/ui/loading'
+import { useAuth } from '@/contexts/AuthContext'
+import ToastLogErrror from '@/components/etc/ToastLogErrror'
+import type { IPagination } from '@/types/etc'
+import DeCuongTypeText from '@/features/app/quiz/components/DeCuongTypeText'
+import PaginationUI from '@/components/etc/PaginationUI'
 export default function DeCuong() {
     const [tab, setTab] = useState('my')
     const [loading, setLoading] = useState(false)
     const [SOUser, setSOUser] = useState<ISO[]>([])
     const [filterSOUser, setFilterSOUser] = useState<ISO[]>([])
+    const [SOPublic, setSOPublic] = useState<ISO[]>([])
     const [searchQuiz, setSearchQuiz] = useState('')
+    const [currentPage, setCurrentPage] = useState(1)
 
+    const [pagination, setPagination] = useState<IPagination>({ currentPage: 1, totalPages: 1, itemsPerPage: 8, totalItems: 0, hasNextPage: false, hasPrevPage: false })
+    const [search, setSearch] = useState<string>('')
     const navigate = useNavigate()
-    const token = Cookies.get('token') || ''
+    const { user } = useAuth()
+    useEffect(() => {
+        const fetchSOUser = async () => {
+            try {
+                setLoading(true)
+                if (user) {
+                    const res = await soService.getSOByUser()
+                    setSOUser(res)
+                    setFilterSOUser(res)
+                }
+                const resSOPublic = await soService.getPublicSO({ currentPage: 1, itemsPerPage: 20 })
+                if (resSOPublic.ok) {
+                    setSOPublic(resSOPublic.publicSO)
+                    setPagination(resSOPublic.pagination)
+                }
+            } catch (error) {
+                ToastLogErrror(error)
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchSOUser()
+    }, [user])
 
     useEffect(() => {
         const fetchSOUser = async () => {
-            setLoading(true)
-            const res = await soService.getSOByUser()
-            setSOUser(res)
-            setFilterSOUser(res)
-            setLoading(false)
+            try {
+                setLoading(true)
+
+                const resSOPublic = await soService.getPublicSO({ currentPage: currentPage, itemsPerPage: 20, search: search })
+                if (resSOPublic.ok) {
+                    setSOPublic(resSOPublic.publicSO)
+                    setPagination(resSOPublic.pagination)
+                }
+            } catch (error) {
+                ToastLogErrror(error)
+            } finally {
+                setLoading(false)
+            }
         }
 
-        if (token) {
-            fetchSOUser()
-        }
-    }, [])
+        fetchSOUser()
+    }, [currentPage, search])
 
     const handleSearchQuiz = (value: string) => {
         setSearchQuiz(value)
@@ -42,6 +79,10 @@ export default function DeCuong() {
         }
         const filteredData = SOUser.filter((item) => item.title.toLowerCase().includes(value.toLowerCase()))
         setFilterSOUser(filteredData)
+    }
+
+    const handlePageChange = (newPage: number) => {
+        setCurrentPage(newPage)
     }
     return (
         <div className="my-8 w-full md:max-w-7xl mx-auto px-3 md:px-0 min-h-screen">
@@ -85,7 +126,7 @@ export default function DeCuong() {
                 </div>
                 <TabsContent value="my">
                     <div>
-                        {token ? (
+                        {user ? (
                             <div className="mt-3">
                                 <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-3 ">
                                     {filterSOUser && filterSOUser.map((item) => <DeCuongItem item={item} key={item._id} />)}
@@ -94,7 +135,7 @@ export default function DeCuong() {
                                             <Loading className="h-12 w-12" />{' '}
                                         </div>
                                     )}
-                                    {token && !loading && filterSOUser?.length <= 0 && (
+                                    {user && !loading && filterSOUser?.length <= 0 && (
                                         <div className="h-[350px] col-span-12 flex flex-col gap-3 items-center justify-center ">
                                             <p className="dark:text-gray-400">Bạn chưa có đề cương nào chia sẻ cho cộng đồng :(</p>
                                             <Link to="/decuong/taodecuong">
@@ -120,10 +161,12 @@ export default function DeCuong() {
                 <TabsContent value="community">
                     {/* <div className="mt-5">
                                 <DeCuongTypeFile findFile={findFile} />
-                                <CDeCuongTypeText findText={findText} />
-                            </div> */}
+                                </div> */}
                 </TabsContent>
             </Tabs>
+            <DeCuongTypeText findText={SOPublic} search={search} setSearch={setSearch} />
+            <div className="mt-5"></div>
+            <PaginationUI pagination={pagination} onPageChange={handlePageChange} />
         </div>
     )
 }

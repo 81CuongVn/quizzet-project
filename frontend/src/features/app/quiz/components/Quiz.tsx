@@ -34,10 +34,11 @@ export default function Quiz() {
                 const resQuiz = await quizService.getPublicQuizzes({ currentPage: 1, itemsPerPage: 8 })
                 setDataQuizPublic(resQuiz.publicQuiz)
                 setPagination(resQuiz.pagination)
-
-                const resQuizData = await quizService.getQuizByUser()
-                if (resQuizData.ok) {
-                    setDataQuiz(resQuizData.quiz)
+                if (user) {
+                    const resQuizData = await quizService.getQuizByUser()
+                    if (resQuizData.ok) {
+                        setDataQuiz(resQuizData.quiz)
+                    }
                 }
             } catch (error) {
                 ToastLogErrror(error)
@@ -47,7 +48,7 @@ export default function Quiz() {
         }
 
         initData()
-    }, [])
+    }, [user])
 
     useEffect(() => {
         const fetchPublicFC = async () => {

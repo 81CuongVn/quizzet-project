@@ -14,6 +14,7 @@ import HistoryPage from '@/features/app/history/HistoryPage'
 import HomePage from '@/features/app/home/HomePage'
 import ProfileByIdPage from '@/features/app/profile/pages/ProfileByIdPage'
 import ProfilePage from '@/features/app/profile/pages/ProfilePage'
+import DeCuongDetailPage from '@/features/app/quiz/pages/DeCuongDetailPage'
 import QuizDetailPage from '@/features/app/quiz/pages/QuizDetailPage'
 import QuizExamPage from '@/features/app/quiz/pages/QuizExamPage'
 import QuizPage from '@/features/app/quiz/pages/QuizPage'
@@ -86,6 +87,10 @@ export const routes: RouteObject[] = [
             {
                 path: 'quiz/detail/:slug',
                 element: <QuizDetailPage />,
+            },
+            {
+                path: 'decuong/:slug',
+                element: <DeCuongDetailPage />,
             },
             {
                 path: 'flashcard/:id_flashcard',

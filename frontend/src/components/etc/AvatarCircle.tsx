@@ -12,7 +12,7 @@ export default function AvatarCircle({ user, className }: { user?: any; classNam
                     )}
                 >
                     {user && user.profilePicture ? (
-                        <img src={user.profilePicture} alt={user.displayName} className="w-12 h-12 rounded-full object-cover" />
+                        <img src={user.profilePicture} alt={user.displayName} className="w-full h-full rounded-full object-cover" />
                     ) : (
                         <span className="dark:bg-slate-500 dark:text-white text-lg">
                             {user?.displayName
