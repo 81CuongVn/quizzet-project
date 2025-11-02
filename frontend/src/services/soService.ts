@@ -3,7 +3,7 @@ import axiosInstance from './axiosInstance'
 class SOService {
     async getPublicSO({ currentPage, itemsPerPage, search }: { currentPage?: number; itemsPerPage?: number; search?: string }) {
         //&search=${search}
-        const response = await axiosInstance.get<any>(`/so?page=${currentPage}&limit=${itemsPerPage}&search=${search}`)
+        const response = await axiosInstance.get<any>(`/so?page=${currentPage}&limit=${itemsPerPage}&search=${search || ''}`)
         return response.data
     }
     async getSOByUser() {
