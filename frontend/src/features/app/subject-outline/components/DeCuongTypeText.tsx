@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { FaRegEye, FaRegQuestionCircle } from 'react-icons/fa'
-import { ArrowDownNarrowWide, ArrowUpNarrowWide, Eye, File, Grid2X2, Grid3x3, Search } from 'lucide-react'
+import { ArrowDownNarrowWide, ArrowUpNarrowWide, Eye, Grid2X2, Grid3x3, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { ISO } from '@/types/so'
@@ -8,12 +8,20 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import AvatarCircle from '@/components/etc/AvatarCircle'
 import handleCompareDate from '@/lib/handleCompareDate'
 import { useNavigate } from 'react-router-dom'
+import LoadingGrid from '@/components/etc/LoadingGrid'
 
-export default function DeCuongTypeText({ findText, search, setSearch }: { findText: ISO[]; search: string; setSearch: (value: string) => void }) {
+interface Props {
+    findText: ISO[]
+    searchSO: string
+    handleSearchSO: (value: string) => void
+    loading?: boolean
+}
+export default function DeCuongTypeText({ findText, loading, searchSO, handleSearchSO }: Props) {
     const [toggleBtnSortNumber, setToggleBtnSortNumber] = useState(true)
     const [sortOrder, setSortOrder] = useState('asc') // "asc" or "desc"
     const [viewMode, setViewMode] = useState(4) // "grid 4x2" or "grid3x2"
     const [data, setData] = useState(findText)
+
     const navigate = useNavigate()
 
     const handleSortByNumber = useCallback(
@@ -29,27 +37,20 @@ export default function DeCuongTypeText({ findText, search, setSearch }: { findT
     )
 
     return (
-        <div className=" mt-10 flex flex-col gap-5  ">
+        <div className=" mt-5 flex flex-col gap-5  ">
             <div className="flex md:items-center gap-3 justify-between flex-col md:flex-row md:gap-10 ">
-                <div className="flex items-center gap-3 ">
-                    <div className="w-1/6 h-10 md:w-10  flex items-center justify-center bg-gradient-to-r from-yellow-500/80 to-orange-500/80 rounded-lg text-white">
-                        <File size={21} />
-                    </div>
-                    <h1 className="text-3xl font-bold">Đề cương dạng chữ</h1>
-                </div>
                 <div className="flex-1 flex md:items-center gap-3 justify-between flex-col md:flex-row">
                     <div className="flex-1 relative">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                         <Input
                             placeholder="Tìm tên câu hỏi mà bạn cần..."
-                            disabled
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            value={searchSO}
+                            onChange={(e) => handleSearchSO(e.target.value)}
                             className="pl-10 h-11 border-gray-400/50 dark:border-gray-600"
                         />
                     </div>
                     <div className="w-[0.4px] h-10 bg-gray-400/50 dark:bg-gray-600 hidden md:block"></div>
-                    <div className="flex items-center gap-2 justify-between md:justify-start">
+                    <div className="hidden md:flex items-center gap-2 justify-between md:justify-start">
                         <div className="flex items-center border border-gray-400/50 dark:border-white/10 rounded-s-md rounded-r-md overflow-hidden">
                             <Tooltip delayDuration={100}>
                                 <TooltipTrigger>
@@ -125,7 +126,7 @@ export default function DeCuongTypeText({ findText, search, setSearch }: { findT
                 </div>
             </div>
             <div className={`grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 ${viewMode === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} `}>
-                {findText &&
+                {!loading &&
                     findText?.map((item: any, index: any) => (
                         <div
                             className="bg-white dark:bg-slate-800/50 hover:shadow-md rounded-xl h-[350px] md:h-[250px] flex flex-col md:flex-row overflow-hidden shadow-sm border border-white/10 group "
@@ -165,6 +166,12 @@ export default function DeCuongTypeText({ findText, search, setSearch }: { findT
                             </div>
                         </div>
                     ))}
+                {!loading && findText.length === 0 && (
+                    <div className="col-span-12 h-[500px] flex flex-col gap-3 items-center justify-center ">
+                        <p className="dark:text-gray-400">Chưa có đề cương nào...</p>
+                    </div>
+                )}
+                {loading && <LoadingGrid />}
             </div>
         </div>
     )

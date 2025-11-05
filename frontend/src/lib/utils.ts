@@ -26,3 +26,15 @@ export const blobToBase64 = (blob: any) =>
         reader.onload = () => resolve(reader.result)
         reader.onerror = (error) => reject(error)
     })
+
+export const debounce = (func: (...args: any[]) => void, delay: number) => {
+    let timeoutId: ReturnType<typeof setTimeout> | null
+    return (...args: any[]) => {
+        if (timeoutId) {
+            clearTimeout(timeoutId)
+        }
+        timeoutId = setTimeout(() => {
+            func(...args)
+        }, delay)
+    }
+}

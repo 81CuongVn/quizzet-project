@@ -14,7 +14,7 @@ import HistoryPage from '@/features/app/history/HistoryPage'
 import HomePage from '@/features/app/home/HomePage'
 import ProfileByIdPage from '@/features/app/profile/pages/ProfileByIdPage'
 import ProfilePage from '@/features/app/profile/pages/ProfilePage'
-import DeCuongDetailPage from '@/features/app/quiz/pages/DeCuongDetailPage'
+import DeCuongDetailPage from '@/features/app/subject-outline/pages/DeCuongDetailPage'
 import QuizDetailPage from '@/features/app/quiz/pages/QuizDetailPage'
 import QuizExamPage from '@/features/app/quiz/pages/QuizExamPage'
 import QuizPage from '@/features/app/quiz/pages/QuizPage'
@@ -28,6 +28,8 @@ import AppLayout from '@/layouts/AppLayout'
 import AuthLayout from '@/layouts/AuthLayout'
 import RootLayout from '@/layouts/RootLayout'
 import type { RouteObject } from 'react-router-dom'
+import SubjectOutlinePage from '@/features/app/subject-outline/pages/SubjectOutlinePage'
+import SOFlashcardPage from '@/features/app/subject-outline/pages/SOFlashcardPage'
 
 export const routes: RouteObject[] = [
     {
@@ -78,6 +80,10 @@ export const routes: RouteObject[] = [
                         path: '/history/:id',
                         element: <HistoryDetailPage />,
                     },
+                    {
+                        path: '/decuong',
+                        element: <SubjectOutlinePage />,
+                    },
                 ],
             },
             {
@@ -91,6 +97,10 @@ export const routes: RouteObject[] = [
             {
                 path: 'decuong/:slug',
                 element: <DeCuongDetailPage />,
+            },
+            {
+                path: 'decuong/flashcard/:slug',
+                element: <SOFlashcardPage />,
             },
             {
                 path: 'flashcard/:id_flashcard',

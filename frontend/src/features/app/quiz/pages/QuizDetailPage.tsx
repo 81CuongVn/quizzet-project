@@ -23,7 +23,7 @@ import DialogAddMoreInfoQuiz from '../../ai-center/components/DialogAddMoreInfoQ
 import type { IUser } from '@/types/user'
 import etcService from '@/services/etcService'
 import ToastLogErrror from '@/components/etc/ToastLogErrror'
-import { AIResuiltPreviewDeCuong } from '../components/AIResuiltPreviewDeCuong'
+import { AIResuiltPreviewDeCuong } from '../../subject-outline/components/AIResuiltPreviewDeCuong'
 export default function QuizDetailPage() {
     const [data, setData] = useState<IQuiz>()
     const [loadingReload, setLoadingReload] = useState(false)

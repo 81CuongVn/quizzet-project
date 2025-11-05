@@ -32,7 +32,8 @@ export default function CHeader() {
         { name: 'AI Center', icon: <Brain size={16} />, href: '/ai-center' },
         // { name: 'Exam Eng', icon: <FolderOpenDot size={16} />, href: '/english-exam' },
         { name: 'Quiz', icon: <Cpu size={16} />, href: '/quiz' },
-        { name: 'Community', icon: <Speech size={16} />, href: '/community' },
+        { name: 'Subj...', icon: <Cpu size={16} />, href: '/decuong' },
+        { name: 'Commu...', icon: <Speech size={16} />, href: '/community' },
     ]
 
     useEffect(() => {
@@ -223,7 +224,7 @@ export default function CHeader() {
                 </Modal> */}
                 </div>
             </div>
-            <div className="fixed bottom-0  z-10 px-3 md:px-0 h-12 w-full bg-gray-100/90 dark:bg-gray-700/90 backdrop-blur-xs negative-shadow-md grid md:hidden grid-cols-5 items-center justify-center transition-all duration-300">
+            <div className="fixed bottom-0  z-10 px-3 md:px-0 h-12 w-full bg-gray-100/90 dark:bg-gray-700/90 backdrop-blur-xs negative-shadow-md grid md:hidden grid-cols-6 items-center justify-center transition-all duration-300">
                 {linkData.map((item) => (
                     <Link
                         key={item.href}
