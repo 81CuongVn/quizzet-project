@@ -95,7 +95,7 @@ export default function DeCuong() {
                     <p>Tổng hợp những đề cương được upload từ cộng đồng Quizzet</p>
                 </div>
             </div>
-            <Tabs defaultValue="my" className="mt-8" value={tab} onValueChange={setTab}>
+            {/* <Tabs defaultValue="my" className="mt-8" value={tab} onValueChange={setTab}>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ">
                     <TabsList className="grid w-full sm:w-auto grid-cols-2 bg-gray-100 dark:bg-slate-600">
                         <TabsTrigger value="my" className="data-[state=active]:bg-white dark:data-[state=active]:bg-slate-800 data-[state=active]:text-primary">
@@ -159,7 +159,7 @@ export default function DeCuong() {
                     </div>
                 </TabsContent>
                 <TabsContent value="community">
-                    {/* <div className="mt-5">
+                    <div className="mt-5">
                                 <DeCuongTypeFile findFile={findFile} />
                                 </div> */}
                 </TabsContent>
